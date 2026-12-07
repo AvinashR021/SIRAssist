@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-07T09:33:59.648Z",
+  "generatedAt": "2026-12-07T15:15:54.501Z",
   "dataset": "tests/ai_nlp_evaluation_dataset.json",
   "note": "Metrics are measured from the deterministic NLP parser and live database execution. No external AI API was required for this run. Record-level search accuracy requires a frozen gold-record snapshot and is not claimed here.",
   "metrics": {
     "languageAccuracyPercent": 100,
     "intentAccuracyPercent": 100,
-    "districtEntityAccuracyPercent": 90,
+    "districtEntityAccuracyPercent": 100,
     "statusEntityAccuracyPercent": 98,
     "parameterizedQueryExecutionSuccessPercent": 100,
-    "averageParserTimeMs": 3.12
+    "averageParserTimeMs": 2.64
   },
   "byLanguage": {
     "en": {
@@ -21,7 +21,7 @@
       "total": 10,
       "languageCorrect": 10,
       "intentCorrect": 10,
-      "entityCorrect": 5
+      "entityCorrect": 10
     },
     "hi": {
       "total": 10,

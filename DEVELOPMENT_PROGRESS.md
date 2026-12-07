@@ -74,3 +74,14 @@ Status: complete. Evaluation artifacts: `tests/ai_nlp_evaluation_dataset.json` a
 ## Phase 7 — Documentation and development-branch delivery
 
 Status: complete on 2026-12-07. Documentation was updated in the final delivery commit. All work remains on `feature/ai-nlp-multilingual`; `stable/v1.0`, the baseline commit and `v1.0-stable` have not been modified.
+
+## Final live verification
+
+Status: complete on 2026-12-07.
+
+- Verified the running frontend at `http://localhost:3000/`, backend at `http://localhost:5000/`, MySQL connectivity, and both Phase 5 schema additions.
+- Verified all five interface languages, multilingual FAQ chatbot fallback, Traditional Search, Smart Search, role logins, feedback translation and authenticated document preview.
+- Fixed Kannada Bengaluru entity matching and the Traditional Search `state`/`Invalid Date` rendering collision.
+- Fixed the Documents page preview to fetch secured files through Axios and render authenticated blob URLs.
+- Gemini was not live-tested because the private backend environment has no configured `GEMINI_API_KEY` or `AI_ENABLED=true`; fallback behavior was verified.
+- See `FINAL_DEMO_GUIDE.md` for the five-minute faculty workflow and exact Gemini setup procedure.

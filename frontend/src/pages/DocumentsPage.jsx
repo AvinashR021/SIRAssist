@@ -39,6 +39,7 @@ export default function DocumentsPage() {
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [docDetail, setDocDetail] = useState(null);
   const [previewVersion, setPreviewVersion] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
   const [zoomLevel, setZoomLevel] = useState(1);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
@@ -46,6 +47,19 @@ export default function DocumentsPage() {
   const [resubmitFile, setResubmitFile] = useState(null);
   const [resubmitting, setResubmitting] = useState(false);
   const [resubmitError, setResubmitError] = useState('');
+
+  useEffect(() => {
+    let objectUrl = '';
+    setPreviewUrl('');
+    if (!selectedDoc || !previewVersion) return undefined;
+    API.get(`/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`, { responseType: 'blob' })
+      .then((res) => {
+        objectUrl = URL.createObjectURL(res.data);
+        setPreviewUrl(objectUrl);
+      })
+      .catch(() => setPreviewUrl(''));
+    return () => { if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [selectedDoc, previewVersion]);
 
   useEffect(() => {
     fetchDocuments();
@@ -493,14 +507,14 @@ export default function DocumentsPage() {
                   <div className="flex-1 bg-white rounded-xl border border-slate-300 overflow-auto min-h-[350px] max-h-[500px] flex items-center justify-center p-2 relative">
                     {previewVersion.mime_type === 'application/pdf' ? (
                       <iframe
-                        src={`/api/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`}
+                        src={previewUrl}
                         title="PDF Preview"
                         className="w-full h-full min-h-[460px] border-0 rounded"
                         style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top center' }}
                       />
                     ) : (
                       <img
-                        src={`/api/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`}
+                        src={previewUrl}
                         alt="Document Preview"
                         className="max-w-full max-h-full object-contain transition-transform"
                         style={{ transform: `scale(${zoomLevel})` }}

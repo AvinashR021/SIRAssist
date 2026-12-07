@@ -28,7 +28,7 @@ async function findEntity(query, table, column) {
     const alias = rows.find((row) => /bengaluru|bangalore/i.test(String(row.value)));
     return alias?.value || null;
   }
-  if (/ಬೆಂಗಳೂರು|बेंगलुरु|బెంగళూరు|பெங்களூர/.test(query)) {
+  if (/ಬೆಂಗಳೂರು|ಬೆಂಗಳೂರ|बेंगलुरु|బెంగళూరు|பெங்களூர/.test(query)) {
     const alias = rows.find((row) => /bengaluru|bangalore/i.test(String(row.value)));
     return alias?.value || null;
   }

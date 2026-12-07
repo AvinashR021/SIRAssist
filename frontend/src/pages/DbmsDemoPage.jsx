@@ -652,7 +652,7 @@ export default function DbmsDemoPage() {
                           // Render formatted values based on column type
                           const isId = key.endsWith('_id') || key.endsWith('_code');
                           const isStatus = key.includes('status') || key.includes('decision');
-                          const isDate = key.includes('date') || key.includes('at');
+                          const isDate = /(^|_)(date|at|timestamp|created|updated)(_|$)/i.test(key);
 
                           return (
                             <td key={vIdx} className="text-xs">
