@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import i18n, { supportedLanguages } from '../i18n';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
+import TranslatedFeedback from './TranslatedFeedback';
 import rvceLogo from '../assets/rvce-logo.png';
 import {
   ShieldCheck,
@@ -173,7 +174,7 @@ export default function Navbar() {
                                 )}
                               </div>
                               <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                                {n.message}
+                                <TranslatedFeedback message={n.message} compact />
                               </p>
                               <div className="flex justify-between items-center mt-2 text-[10px] text-slate-400">
                                 <span>{new Date(n.created_at).toLocaleString()}</span>

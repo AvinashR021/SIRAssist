@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-07T09:33:59.648Z",
+  "dataset": "tests/ai_nlp_evaluation_dataset.json",
+  "note": "Metrics are measured from the deterministic NLP parser and live database execution. No external AI API was required for this run. Record-level search accuracy requires a frozen gold-record snapshot and is not claimed here.",
+  "metrics": {
+    "languageAccuracyPercent": 100,
+    "intentAccuracyPercent": 100,
+    "districtEntityAccuracyPercent": 90,
+    "statusEntityAccuracyPercent": 98,
+    "parameterizedQueryExecutionSuccessPercent": 100,
+    "averageParserTimeMs": 3.12
+  },
+  "byLanguage": {
+    "en": {
+      "total": 10,
+      "languageCorrect": 10,
+      "intentCorrect": 10,
+      "entityCorrect": 9
+    },
+    "kn": {
+      "total": 10,
+      "languageCorrect": 10,
+      "intentCorrect": 10,
+      "entityCorrect": 5
+    },
+    "hi": {
+      "total": 10,
+      "languageCorrect": 10,
+      "intentCorrect": 10,
+      "entityCorrect": 10
+    },
+    "te": {
+      "total": 10,
+      "languageCorrect": 10,
+      "intentCorrect": 10,
+      "entityCorrect": 10
+    },
+    "ta": {
+      "total": 10,
+      "languageCorrect": 10,
+      "intentCorrect": 10,
+      "entityCorrect": 10
+    }
+  }
+}

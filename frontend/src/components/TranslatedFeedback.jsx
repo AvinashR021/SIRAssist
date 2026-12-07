@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
 import API from '../services/api';
 
-export default function TranslatedFeedback({ message }) {
+export default function TranslatedFeedback({ message, compact = false }) {
   const { t } = useTranslation();
   const [translated, setTranslated] = useState(message);
   const [source, setSource] = useState('original');
@@ -22,6 +22,15 @@ export default function TranslatedFeedback({ message }) {
       .catch(() => {});
     return () => { active = false; };
   }, [message, i18n.language]);
+
+  if (compact) {
+    return (
+      <span>
+        {showOriginal ? message : translated}
+        {source !== 'original' && <button type="button" onClick={(event) => { event.stopPropagation(); setShowOriginal((value) => !value); }} className="ml-2 text-blue-600 hover:underline">{showOriginal ? t('translation.viewTranslated') : t('documents.viewOriginal')}</button>}
+      </span>
+    );
+  }
 
   return (
     <div className="space-y-1">
