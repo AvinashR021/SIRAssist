@@ -17,6 +17,7 @@ import {
   ZoomIn,
   ZoomOut,
   Maximize2
+  ,Download
 } from 'lucide-react';
 
 export default function VolunteerDashboard() {
@@ -43,6 +44,7 @@ export default function VolunteerDashboard() {
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [docDetail, setDocDetail] = useState(null);
   const [previewVersion, setPreviewVersion] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
 
@@ -53,6 +55,19 @@ export default function VolunteerDashboard() {
   const [reviewError, setReviewError] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
   const [reviewSuccessMsg, setReviewSuccessMsg] = useState('');
+
+  useEffect(() => {
+    let objectUrl = '';
+    setPreviewUrl('');
+    if (!selectedDoc || !previewVersion) return undefined;
+    API.get(`/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`, { responseType: 'blob' })
+      .then((res) => {
+        objectUrl = URL.createObjectURL(res.data);
+        setPreviewUrl(objectUrl);
+      })
+      .catch(() => setPreviewUrl(''));
+    return () => { if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [selectedDoc, previewVersion]);
 
   useEffect(() => {
     fetchAssignedDocuments();
@@ -159,6 +174,14 @@ export default function VolunteerDashboard() {
       setReviewError(err.response?.data?.error || 'Failed to submit review.');
       setSubmittingReview(false);
     }
+  };
+
+  const downloadPreview = () => {
+    if (!previewUrl || !previewVersion) return;
+    const link = document.createElement('a');
+    link.href = previewUrl;
+    link.download = previewVersion.original_filename || 'document';
+    link.click();
   };
 
   const isReadOnlyReview = Boolean(
@@ -455,6 +478,9 @@ export default function VolunteerDashboard() {
                     Preview: Version {previewVersion?.version_number || 1}
                   </span>
                   <div className="flex items-center gap-1 bg-white px-2 py-0.5 rounded-lg border border-slate-200 text-xs">
+                    <button type="button" onClick={downloadPreview} disabled={!previewUrl} className="p-1 hover:text-indigo-600 disabled:text-slate-300" title="Download document">
+                      <Download className="w-3 h-3" />
+                    </button>
                     <button
                       type="button"
                       onClick={() => setZoomLevel(prev => Math.max(0.5, prev - 0.2))}
@@ -488,14 +514,14 @@ export default function VolunteerDashboard() {
                   <div className="flex-1 bg-white rounded-xl border border-slate-300 overflow-auto min-h-[350px] max-h-[500px] flex items-center justify-center p-2 relative">
                     {previewVersion.mime_type === 'application/pdf' ? (
                       <iframe
-                        src={`/api/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`}
+                        src={previewUrl}
                         title="PDF Document Preview"
                         className="w-full h-full min-h-[460px] border-0 rounded"
                         style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top center' }}
                       />
                     ) : (
                       <img
-                        src={`/api/documents/${selectedDoc.document_id}/versions/${previewVersion.version_id}/file`}
+                        src={previewUrl}
                         alt="Document Preview"
                         className="max-w-full max-h-full object-contain transition-transform"
                         style={{ transform: `scale(${zoomLevel})` }}

@@ -42,5 +42,6 @@ router.post(
 
 // Secure streaming of document files (authenticated & authorized: Citizen owner, assigned Volunteer, or Admin)
 router.get('/:id/versions/:versionId/file', verifyToken, uploadController.streamDocumentFile);
+router.get('/:id/versions/:versionId/download', verifyToken, uploadController.downloadDocumentFile);
 
 module.exports = router;

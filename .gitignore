@@ -28,3 +28,13 @@ Thumbs.db
 # Uploaded files
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Local database backups and private exports
+database/backups/
+*.dump
+*.bak
+*.backup
+
+# Private citizen data and generated test artifacts
+citizen-data/
+private-uploads/

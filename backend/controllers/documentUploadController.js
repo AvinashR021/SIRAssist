@@ -10,22 +10,55 @@ const db   = require('../db/connection');
 const { UPLOAD_DIR } = require('../middleware/uploadMiddleware');
 const { autoAssignDocument } = require('../services/regionAssignmentService');
 
+function removeUploadedFile(file) {
+  if (!file) return;
+  try { fs.unlinkSync(path.join(UPLOAD_DIR, file.filename)); } catch {}
+}
+
+function validateStoredFile(file) {
+  const signatures = {
+    'application/pdf': Buffer.from('%PDF-'),
+    'image/jpeg': Buffer.from([0xff, 0xd8, 0xff]),
+    'image/jpg': Buffer.from([0xff, 0xd8, 0xff]),
+    'image/png': Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  };
+  const signature = signatures[file.mimetype];
+  const storedPath = path.resolve(UPLOAD_DIR, file.filename);
+  if (!signature || !fs.existsSync(storedPath)) return false;
+  const actual = Buffer.alloc(signature.length);
+  const fd = fs.openSync(storedPath, 'r');
+  try { fs.readSync(fd, actual, 0, signature.length, 0); } finally { fs.closeSync(fd); }
+  return actual.equals(signature);
+}
+
+function resolveStoredFile(storageKey) {
+  if (!storageKey || path.basename(storageKey) !== storageKey) return null;
+  const root = path.resolve(UPLOAD_DIR);
+  const resolved = path.resolve(root, storageKey);
+  const relative = path.relative(root, resolved);
+  return relative && !relative.startsWith('..') && !path.isAbsolute(relative) ? resolved : null;
+}
+
 // ─── CITIZEN: Upload a new document file ────────────────────────────────────
 async function uploadDocument(req, res, next) {
   try {
     const citizenId = req.user?.citizen_id;
     const userId    = req.user?.user_id;
     if (!citizenId) {
-      if (req.file) fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
+      removeUploadedFile(req.file);
       return res.status(403).json({ error: 'Only citizens can upload documents.' });
     }
     if (!req.file) {
       return res.status(400).json({ error: 'No file uploaded. Please select a valid document file (PDF, JPG, JPEG, PNG).' });
     }
+    if (!validateStoredFile(req.file)) {
+      removeUploadedFile(req.file);
+      return res.status(400).json({ error: 'The uploaded file content does not match an allowed PDF or image.' });
+    }
 
     const { document_type, description, request_id } = req.body;
     if (!document_type || !document_type.trim()) {
-      fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
+      removeUploadedFile(req.file);
       return res.status(400).json({ error: 'Document type is required.' });
     }
 
@@ -39,7 +72,7 @@ async function uploadDocument(req, res, next) {
           [rid, citizenId]
         );
         if (!rows || rows.length === 0) {
-          fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
+          removeUploadedFile(req.file);
           return res.status(400).json({ error: 'Selected verification request does not belong to your account.' });
         }
         validRequestId = rid;
@@ -92,7 +125,7 @@ async function uploadDocument(req, res, next) {
     });
   } catch (err) {
     if (req.file) {
-      try { fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename)); } catch {}
+      removeUploadedFile(req.file);
     }
     next(err);
   }
@@ -243,15 +276,19 @@ async function resubmitDocument(req, res, next) {
     const documentId = parseInt(req.params.id);
 
     if (!citizenId) {
-      if (req.file) fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
+      removeUploadedFile(req.file);
       return res.status(403).json({ error: 'Citizen session required.' });
     }
     if (isNaN(documentId)) {
-      if (req.file) fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
+      removeUploadedFile(req.file);
       return res.status(400).json({ error: 'Invalid document ID.' });
     }
     if (!req.file) {
       return res.status(400).json({ error: 'No corrected file uploaded.' });
+    }
+    if (!validateStoredFile(req.file)) {
+      removeUploadedFile(req.file);
+      return res.status(400).json({ error: 'The uploaded file content does not match an allowed PDF or image.' });
     }
 
     const result = await db.executeTransaction(async (conn) => {
@@ -349,7 +386,7 @@ async function resubmitDocument(req, res, next) {
     });
   } catch (err) {
     if (req.file) {
-      try { fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename)); } catch {}
+      removeUploadedFile(req.file);
     }
     if (err.code === 'ER_DUP_ENTRY') {
       return res.status(409).json({ error: 'A version conflict occurred due to concurrent uploads. Please try again.' });
@@ -420,21 +457,16 @@ async function streamDocumentFile(req, res, next) {
     }
 
     const { storage_key, original_filename, mime_type } = versions[0];
-    const filePath = path.join(UPLOAD_DIR, storage_key);
+    const filePath = resolveStoredFile(storage_key);
+    if (!filePath) return res.status(404).json({ error: 'Document file is unavailable.' });
 
     if (!fs.existsSync(filePath)) {
       return res.status(404).json({ error: 'Document file not found on storage server.' });
     }
 
-    // Path traversal security check
-    const resolved = path.resolve(filePath);
-    if (!resolved.startsWith(path.resolve(UPLOAD_DIR))) {
-      return res.status(403).json({ error: 'Path traversal detected.' });
-    }
-
     res.set({
       'Content-Type': mime_type,
-      'Content-Disposition': `inline; filename="${encodeURIComponent(original_filename)}"`,
+      'Content-Disposition': `${req.query.download === '1' ? 'attachment' : 'inline'}; filename="${encodeURIComponent(original_filename)}"`,
       'Cache-Control': 'no-store, no-cache, must-revalidate',
       'X-Content-Type-Options': 'nosniff',
     });
@@ -445,10 +477,16 @@ async function streamDocumentFile(req, res, next) {
   }
 }
 
+async function downloadDocumentFile(req, res, next) {
+  req.query.download = '1';
+  return streamDocumentFile(req, res, next);
+}
+
 module.exports = {
   uploadDocument,
   getMyDocuments,
   getDocumentDetail,
   resubmitDocument,
   streamDocumentFile,
+  downloadDocumentFile,
 };
