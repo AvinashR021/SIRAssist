@@ -18,6 +18,7 @@ const demoRoutes = require('./routes/demoRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const explorerRoutes = require('./routes/explorerRoutes');
 const assistantRoutes = require('./routes/assistantRoutes');
+const smartSearchRoutes = require('./routes/smartSearchRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -51,6 +52,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/demo', demoRoutes);
 app.use('/api/explorer', explorerRoutes);
 app.use('/api/assistant', assistantRoutes);
+app.use('/api/smart-search', smartSearchRoutes);
 
 // Volunteer Document Review Workflow Endpoints (supports both singular and plural)
 app.use('/api/volunteer/document-reviews', reviewRoutes);

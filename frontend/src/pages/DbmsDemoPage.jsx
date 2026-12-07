@@ -65,6 +65,10 @@ export default function DbmsDemoPage() {
   const [resultsData, setResultsData] = useState(null);
   const [loadingResults, setLoadingResults] = useState(false);
   const [searchError, setSearchError] = useState('');
+  const [smartQuery, setSmartQuery] = useState('');
+  const [smartResult, setSmartResult] = useState(null);
+  const [smartLoading, setSmartLoading] = useState(false);
+  const [smartError, setSmartError] = useState('');
 
   // Phase 11: Academic Concept Demo States
   const [demoConcepts, setDemoConcepts] = useState([]);
@@ -228,6 +232,22 @@ export default function DbmsDemoPage() {
     }, 50);
   };
 
+  const executeSmartSearch = async (event) => {
+    event?.preventDefault();
+    if (!smartQuery.trim()) return;
+    setSmartLoading(true);
+    setSmartError('');
+    try {
+      const res = await API.post('/smart-search', { query: smartQuery.trim() });
+      setSmartResult(res.data);
+    } catch (err) {
+      setSmartError(err.response?.data?.error || 'Smart search failed. Please clarify your query.');
+      setSmartResult(null);
+    } finally {
+      setSmartLoading(false);
+    }
+  };
+
   // ─── Phase 11: Execute Demo Concept (Faculty Evaluation) ───────────────────
   const executeConcept = async (conceptId) => {
     setExecutingConcept(true);
@@ -283,6 +303,12 @@ export default function DbmsDemoPage() {
               }`}
             >
               <Code className="w-4 h-4" /> DBMS Concepts Demo
+            </button>
+            <button
+              onClick={() => setActiveTab('smart_search')}
+              className={`px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${activeTab === 'smart_search' ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+            >
+              <Search className="w-4 h-4" /> {t('search.smart')}
             </button>
             <button
               onClick={() => setActiveTab('schema')}
@@ -709,6 +735,43 @@ export default function DbmsDemoPage() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {activeTab === 'smart_search' && (
+        <div className="card shadow-sm border-slate-200 space-y-5">
+          <div>
+            <h2 className="card-title text-base flex items-center gap-2"><Search className="w-5 h-5 text-indigo-600" /> {t('search.smart')}</h2>
+            <p className="text-xs text-slate-500 mt-1">Ask in English, ಕನ್ನಡ, हिन्दी, తెలుగు, or தமிழ். The backend validates the intent and uses only approved parameterized queries.</p>
+          </div>
+          <form onSubmit={executeSmartSearch} className="flex flex-col sm:flex-row gap-2">
+            <input value={smartQuery} onChange={(event) => setSmartQuery(event.target.value)} maxLength={500} className="form-input flex-1" placeholder="Show pending verification requests in Bengaluru" />
+            <button type="submit" disabled={smartLoading || !smartQuery.trim()} className="btn btn-primary px-5 disabled:opacity-50">
+              {smartLoading ? <><Clock className="w-4 h-4 animate-spin" /> {t('common.loading')}</> : <><Search className="w-4 h-4" /> {t('common.search')}</>}
+            </button>
+          </form>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <button type="button" onClick={() => setSmartQuery('Show all pending verification requests in Bengaluru')} className="text-left p-3 rounded-lg border border-slate-200 hover:border-indigo-300">Show all pending verification requests in Bengaluru</button>
+            <button type="button" onClick={() => setSmartQuery('How many verification requests are pending?')} className="text-left p-3 rounded-lg border border-slate-200 hover:border-indigo-300">How many verification requests are pending?</button>
+          </div>
+          {smartError && <div className="bg-rose-50 border border-rose-200 text-rose-700 rounded-lg p-3 text-xs">{smartError}</div>}
+          {smartResult && (
+            <div className="space-y-4">
+              <div className="bg-slate-50 rounded-xl border border-slate-200 p-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                <div><span className="block text-slate-400 uppercase font-bold text-[10px]">Language</span><strong>{smartResult.detectedLanguage}</strong></div>
+                <div><span className="block text-slate-400 uppercase font-bold text-[10px]">Intent</span><strong>{smartResult.intent}</strong></div>
+                <div><span className="block text-slate-400 uppercase font-bold text-[10px]">Records</span><strong>{smartResult.result?.count}</strong></div>
+                <div><span className="block text-slate-400 uppercase font-bold text-[10px]">Processing</span><strong>{smartResult.processingTimeMs} ms</strong></div>
+              </div>
+              <details className="text-xs border border-slate-200 rounded-lg p-3">
+                <summary className="font-semibold cursor-pointer">NLP analysis: entities and validated filters</summary>
+                <pre className="mt-3 whitespace-pre-wrap text-[11px] text-slate-600">{JSON.stringify({ entities: smartResult.entities, filters: smartResult.filters }, null, 2)}</pre>
+              </details>
+              {smartResult.result?.rows?.length ? (
+                <div className="overflow-x-auto"><table className="table"><thead><tr>{Object.keys(smartResult.result.rows[0]).map((key) => <th key={key}>{key}</th>)}</tr></thead><tbody>{smartResult.result.rows.map((row, index) => <tr key={index}>{Object.values(row).map((value, cellIndex) => <td key={cellIndex}>{String(value ?? '')}</td>)}</tr>)}</tbody></table></div>
+              ) : <p className="text-sm text-slate-500">{t('common.noResults')}</p>}
+            </div>
+          )}
         </div>
       )}
 
