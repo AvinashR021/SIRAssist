@@ -121,7 +121,9 @@ async function runTests() {
     // ── Test 2: Valid JPG Upload ──
     {
       const formData = new FormData();
-      const sampleJpgBlob = new Blob(['fake-jpg-binary-content'], { type: 'image/jpeg' });
+      // The upload controller validates file signatures as well as MIME types.
+      // Use a minimal real JPEG signature instead of text mislabeled as image/jpeg.
+      const sampleJpgBlob = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01])], { type: 'image/jpeg' });
       formData.append('document_file', sampleJpgBlob, 'sample_identity_proof.jpg');
       formData.append('document_type', 'Identity Proof (Masked Aadhaar / Passport)');
       formData.append('description', 'Test photo identity card');

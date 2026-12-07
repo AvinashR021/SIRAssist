@@ -7,10 +7,10 @@
 - Stable branch: `stable/v1.0`
 - Development branch: `feature/ai-nlp-multilingual`
 - GitHub repository: https://github.com/AvinashR021/SIRAssist
-- Database dump: `C:\Users\avina_lxw1l2h\AppData\Local\Temp\vscode-agent-codex-sandbox-E3dlh9\SIRAssist-backups\sirassist_db-20261207-141728.sql`
-- Schema copy: `C:\Users\avina_lxw1l2h\AppData\Local\Temp\vscode-agent-codex-sandbox-E3dlh9\SIRAssist-backups\schema-20261207-141728.sql`
+- Database dump: `C:\Users\avina_lxw1l2h\Documents\SIRAssist-backups\sirassist_db-baseline-20261207-141728.sql`
+- Schema copy: `C:\Users\avina_lxw1l2h\Documents\SIRAssist-backups\schema-baseline-20261207-141728.sql`
 
-The database dump is a local private backup and must never be committed or uploaded.
+The database dump is a local private backup outside the Git repository and must never be committed or uploaded. SHA-256 verification was completed after relocation.
 
 ## Return to the original application
 
@@ -34,7 +34,7 @@ Back up the current database before restoring. Then use the private dump with a 
 
 ```powershell
 mysql --host=localhost --port=3306 --user=root --password sirassist_db < `
-  'C:\Users\avina_lxw1l2h\AppData\Local\Temp\vscode-agent-codex-sandbox-E3dlh9\SIRAssist-backups\sirassist_db-20261207-141728.sql'
+  'C:\Users\avina_lxw1l2h\Documents\SIRAssist-backups\sirassist_db-baseline-20261207-141728.sql'
 ```
 
 Git rollback does not roll back database changes. Verify the target database and credentials before running a restore.
