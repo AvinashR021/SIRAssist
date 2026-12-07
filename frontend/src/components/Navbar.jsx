@@ -203,6 +203,7 @@ export default function Navbar() {
                   const language = event.target.value;
                   i18n.changeLanguage(language);
                   localStorage.setItem('sirassist_language', language);
+                      if (user) API.patch('/auth/language', { language }).catch(() => {});
                 }}
                 className="text-xs border border-slate-200 rounded-lg bg-white px-1.5 py-1 text-slate-700 focus:ring-2 focus:ring-blue-500"
                 aria-label={t('language.label')}

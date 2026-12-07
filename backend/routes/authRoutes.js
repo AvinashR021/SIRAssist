@@ -9,5 +9,6 @@ const { validateRegister, validateLogin } = require('../middleware/validator');
 router.post('/register', authLimiter, validateRegister, authController.register);
 router.post('/login', authLimiter, validateLogin, authController.login);
 router.get('/me', verifyToken, authController.getMe);
+router.patch('/language', verifyToken, authController.updateLanguage);
 
 module.exports = router;

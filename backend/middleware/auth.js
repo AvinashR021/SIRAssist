@@ -2,9 +2,10 @@ const jwt = require('jsonwebtoken');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 
-const JWT_SECRET = process.env.JWT_SECRET || 'sirassist_academic_jwt_secret_key_2026_xyz987';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 function verifyToken(req, res, next) {
+  if (!JWT_SECRET) return res.status(503).json({ error: 'Authentication is unavailable because JWT_SECRET is not configured.' });
   const authHeader = req.headers['authorization'];
   if (!authHeader) {
     return res.status(401).json({ error: 'Access denied. No authorization token provided.' });

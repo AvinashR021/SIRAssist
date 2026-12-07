@@ -157,7 +157,7 @@ async function login(req, res, next) {
 async function getMe(req, res, next) {
   try {
     const users = await db.query(
-      'SELECT user_id, username, email, role, citizen_id, volunteer_id, created_at FROM User_Account WHERE user_id = ?',
+      'SELECT user_id, username, email, role, citizen_id, volunteer_id, preferred_language, created_at FROM User_Account WHERE user_id = ?',
       [req.user.user_id]
     );
     if (users.length === 0) {
@@ -169,8 +169,21 @@ async function getMe(req, res, next) {
   }
 }
 
+async function updateLanguage(req, res, next) {
+  try {
+    const supported = ['en', 'kn', 'hi', 'te', 'ta'];
+    const language = typeof req.body?.language === 'string' ? req.body.language : '';
+    if (!supported.includes(language)) return res.status(400).json({ error: 'Unsupported language.' });
+    await db.query('UPDATE User_Account SET preferred_language = ? WHERE user_id = ?', [language, req.user.user_id]);
+    res.json({ language });
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   register,
   login,
-  getMe
+  getMe,
+  updateLanguage
 };
