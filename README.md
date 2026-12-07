@@ -117,3 +117,33 @@ Open **http://localhost:3000** in your browser.
 2. **Volunteer Matching Algorithm**: Finds available volunteers based on citizen spatial `area_id` and requested `skill`.
 3. **Database Triggers**: Automatically records `Verification_Request` status changes into the `Status_History` audit log and dispatches `Notification` records.
 4. **Interactive SQL Query Runner**: The `/demo` route allows executing 15+ complex SQL queries live during project viva presentations.
+
+---
+
+## Multilingual and AI Features
+
+The development branch supports English, Kannada, Hindi, Telugu and Tamil through `react-i18next`. The selected language changes immediately in the browser and is saved in local storage and, for authenticated users, in `User_Account.preferred_language`.
+
+The citizen dashboard includes an application-specific assistant at `POST /api/assistant/chat`. Without an API key it uses the built-in multilingual FAQ fallback. To enable Gemini, copy `.env.example` to a private `.env` file and configure `AI_ENABLED=true`, `GEMINI_API_KEY`, and optionally `GEMINI_API_URL`, `GEMINI_MODEL`, and `AI_TIMEOUT_MS`. Never commit API keys or citizen data.
+
+The database explorer retains Traditional Search and adds AI Smart Search at `POST /api/smart-search`. Smart Search extracts only validated intent/entity values and executes predefined parameterized queries; it never executes model-generated SQL. Role-based access checks remain enforced.
+
+Feedback and notification messages preserve the original text and expose a View Original control when a translated version is displayed.
+
+### Migration and testing
+
+Apply the versioned Phase 5 migration against an existing database only after taking a backup:
+
+```bash
+mysql --host=localhost --port=3306 --user=root --password sirassist_db < database/migrations/phase5_ai_multilingual.sql
+```
+
+Run the evaluation and regression tests sequentially because the test files start servers on local ports:
+
+```bash
+node tests/run_ai_nlp_evaluation.js
+node --test tests/document_review_workflow_test.js
+node --test tests/document_format_upload_test.js
+```
+
+The evaluation report is generated at `tests/ai_nlp_evaluation_results.json`. The project remains an academic demonstration and does not replace official government services.

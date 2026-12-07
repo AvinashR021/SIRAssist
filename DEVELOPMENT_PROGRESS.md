@@ -73,4 +73,4 @@ Status: complete. Evaluation artifacts: `tests/ai_nlp_evaluation_dataset.json` a
 
 ## Phase 7 — Documentation and development-branch delivery
 
-Status: in progress until this documentation commit is pushed. All work remains on `feature/ai-nlp-multilingual`; `stable/v1.0`, the baseline commit and `v1.0-stable` have not been modified.
+Status: complete on 2026-12-07. Documentation was updated in the final delivery commit. All work remains on `feature/ai-nlp-multilingual`; `stable/v1.0`, the baseline commit and `v1.0-stable` have not been modified.

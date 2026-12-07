@@ -54,3 +54,13 @@ git switch feature/ai-nlp-multilingual
 ```
 
 The upgraded application should only be treated as integrated after its feature branch has been reviewed and merged separately; `stable/v1.0` and `v1.0-stable` remain available for recovery.
+
+## Phase 5 database migration rollback
+
+Phase 5 adds `User_Account.preferred_language` and `Translation_Cache`. To roll back those schema additions after taking a current backup, run:
+
+```powershell
+mysql --host=localhost --port=3306 --user=root --password sirassist_db < database/migrations/rollback_phase5_ai_multilingual.sql
+```
+
+The migration is versioned and does not modify existing citizen, request, document, authentication, or relationship records.
