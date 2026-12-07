@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import API from '../services/api';
 import {
   FileText,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function DocumentsPage() {
+  const { t } = useTranslation();
   const location = useLocation();
   const highlightedDocId = location.state?.highlightDocId;
 
@@ -210,10 +212,10 @@ export default function DocumentsPage() {
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <FileText className="w-6 h-6 text-blue-600" /> My Documents
+            <FileText className="w-6 h-6 text-blue-600" /> {t('documents.title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Manage your supporting proofs, view volunteer feedback, and track review status.
+            {t('documents.subtitle')}
           </p>
         </div>
         <button
@@ -224,7 +226,7 @@ export default function DocumentsPage() {
           }}
           className="btn btn-primary bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 text-sm transition"
         >
-          <Upload className="w-4 h-4" /> Upload Document
+          <Upload className="w-4 h-4" /> {t('documents.upload')}
         </button>
       </div>
 
@@ -253,11 +255,11 @@ export default function DocumentsPage() {
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
-                <th className="py-3.5 px-4">Document</th>
-                <th className="py-3.5 px-4">Uploaded On</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4">Assigned Volunteer</th>
-                <th className="py-3.5 px-4 text-right">Action</th>
+                <th className="py-3.5 px-4">{t('documents.document')}</th>
+                <th className="py-3.5 px-4">{t('documents.uploadedOn')}</th>
+                <th className="py-3.5 px-4">{t('documents.status')}</th>
+                <th className="py-3.5 px-4">{t('documents.assignedVolunteer')}</th>
+                <th className="py-3.5 px-4 text-right">{t('documents.action')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -271,7 +273,7 @@ export default function DocumentsPage() {
                 <tr>
                   <td colSpan="5" className="text-center py-12 text-slate-400">
                     <FileCheck2 className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                    <p className="font-semibold text-slate-700 text-sm">No documents found.</p>
+                    <p className="font-semibold text-slate-700 text-sm">{t('documents.empty')}</p>
                     <p className="text-xs text-slate-500 mt-1 mb-4">
                       Upload your first document file to begin verification.
                     </p>
@@ -528,8 +530,8 @@ export default function DocumentsPage() {
                   </div>
                 ) : (
                   <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
-                    <span className="font-semibold block">Waiting for volunteer assignment</span>
-                    <span className="text-[11px] text-amber-700">An approved volunteer from your region will be assigned shortly.</span>
+                        <span className="font-semibold block">{t('documents.waiting')}</span>
+                        <span className="text-[11px] text-amber-700">{t('documents.waitingText')}</span>
                   </div>
                 )}
 
@@ -550,7 +552,7 @@ export default function DocumentsPage() {
 
                     {/* Resubmission Form */}
                     <div className="pt-2 border-t border-rose-200/60 mt-3">
-                      <span className="font-bold text-slate-800 block mb-1.5">Upload Corrected Document</span>
+                      <span className="font-bold text-slate-800 block mb-1.5">{t('documents.corrected')}</span>
                       {resubmitError && (
                         <div className="text-rose-700 text-[11px] mb-2">{resubmitError}</div>
                       )}

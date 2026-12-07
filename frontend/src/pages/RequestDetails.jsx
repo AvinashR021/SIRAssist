@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import API from '../services/api';
 import ReadinessBadge from '../components/ReadinessBadge';
 import StatusTimeline from '../components/StatusTimeline';
 import { FileText, ArrowLeft, Calendar, User, FileCheck, CheckCircle } from 'lucide-react';
 
 export default function RequestDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -26,15 +28,15 @@ export default function RequestDetails() {
     }
   };
 
-  if (loading) return <div className="p-8 text-center text-xs text-slate-500">Loading request details...</div>;
-  if (!data) return <div className="p-8 text-center text-xs text-red-500">Request not found.</div>;
+  if (loading) return <div className="p-8 text-center text-xs text-slate-500">{t('common.loading')}</div>;
+  if (!data) return <div className="p-8 text-center text-xs text-red-500">{t('common.noResults')}</div>;
 
   const { request, documents, history, readiness } = data;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-8">
       <Link to="/citizen-dashboard" className="btn btn-outline btn-sm text-xs inline-flex items-center gap-1">
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
+        <ArrowLeft className="w-3.5 h-3.5" /> {t('common.back')} {t('nav.dashboard')}
       </Link>
 
       <div className="card">
@@ -73,7 +75,7 @@ export default function RequestDetails() {
       {/* Attached Supporting Documents */}
       <div className="card">
         <h3 className="card-title text-base flex items-center gap-2 mb-4">
-          <FileCheck className="w-5 h-5 text-indigo-600" /> Attached Supporting Documents ({documents.length})
+          <FileCheck className="w-5 h-5 text-indigo-600" /> {t('documents.title')} ({documents.length})
         </h3>
         <div className="table-container">
           <table className="table">

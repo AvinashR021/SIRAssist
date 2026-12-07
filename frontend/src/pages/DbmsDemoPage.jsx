@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import API from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import {
@@ -21,6 +22,7 @@ import {
 
 export default function DbmsDemoPage() {
   const { user } = useContext(AuthContext);
+  const { t } = useTranslation();
 
   // Tab State: 'explorer' (Primary) | 'demo_queries' (Academic Viva) | 'schema'
   const [activeTab, setActiveTab] = useState('explorer');
@@ -253,7 +255,7 @@ export default function DbmsDemoPage() {
               <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" /> Relational Database Management System (MySQL 8.0)
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              SIRAssist – Database Explorer
+              {t('search.title')}
             </h1>
             <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl">
               Explore constituency, polling station, verification, and assistance records using interactive filters. All queries execute securely on the backend.
@@ -270,7 +272,7 @@ export default function DbmsDemoPage() {
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              <Database className="w-4 h-4" /> Interactive Explorer
+              <Database className="w-4 h-4" /> {t('search.traditional')}
             </button>
             <button
               onClick={() => setActiveTab('demo_queries')}
@@ -308,7 +310,7 @@ export default function DbmsDemoPage() {
               <div className="md:col-span-2">
                 <label className="form-label font-bold text-xs text-slate-800 flex items-center gap-1.5">
                   <Filter className="w-4 h-4 text-indigo-600" />
-                  Select Query Type <span className="text-red-500">*</span>
+                  {t('common.search')} <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={selectedCategory}
@@ -338,27 +340,27 @@ export default function DbmsDemoPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
               {/* State Filter */}
               <div>
-                <label className="form-label font-semibold">State</label>
+                <label className="form-label font-semibold">{t('search.state')}</label>
                 <select
                   value={selectedState}
                   onChange={(e) => handleStateChange(e.target.value)}
                   className="form-select text-xs"
                 >
-                  <option value="">All States</option>
+                  <option value="">{t('search.allStates')}</option>
                   {states.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
 
               {/* District Filter (Cascades from State) */}
               <div>
-                <label className="form-label font-semibold">District</label>
+                <label className="form-label font-semibold">{t('search.district')}</label>
                 <select
                   value={selectedDistrict}
                   onChange={(e) => handleDistrictChange(e.target.value)}
                   className="form-select text-xs"
                   disabled={districts.length === 0 && !selectedState}
                 >
-                  <option value="">All Districts</option>
+                  <option value="">{t('search.allDistricts')}</option>
                   {districts.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
@@ -406,13 +408,13 @@ export default function DbmsDemoPage() {
               {/* Verification Status (Conditional) */}
               {['verification_requests', 'pending_requests'].includes(selectedCategory) && (
                 <div>
-                  <label className="form-label font-semibold">Verification Status</label>
+                  <label className="form-label font-semibold">{t('search.verificationStatus')}</label>
                   <select
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
                     className="form-select text-xs font-semibold"
                   >
-                    <option value="">All Statuses</option>
+                    <option value="">{t('search.allStatuses')}</option>
                     {filterOptions.verificationStatuses.map(st => (
                       <option key={st} value={st}>{st}</option>
                     ))}
@@ -499,14 +501,14 @@ export default function DbmsDemoPage() {
 
               {/* Keyword Search */}
               <div className="md:col-span-2">
-                <label className="form-label font-semibold">Keyword Search</label>
+                <label className="form-label font-semibold">{t('search.keyword')}</label>
                 <div className="relative">
                   <input
                     type="text"
                     value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && executeSearch(1)}
-                    placeholder="Search by name, reference code, village, or keyword..."
+                    placeholder={t('search.keywordPlaceholder')}
                     className="form-input text-xs pl-8"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" />

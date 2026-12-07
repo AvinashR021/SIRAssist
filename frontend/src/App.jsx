@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -19,8 +20,9 @@ import ValidationDemoPage from './pages/ValidationDemoPage';
 
 function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useContext(AuthContext);
+  const { t } = useTranslation();
 
-  if (loading) return <div className="p-8 text-center text-xs text-slate-500">Authenticating session...</div>;
+  if (loading) return <div className="p-8 text-center text-xs text-slate-500">{t('common.authenticating')}</div>;
   if (!user) return <Navigate to="/login" replace />;
   if (allowedRoles && !allowedRoles.includes(user.role)) return <Navigate to="/" replace />;
 

@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
 import { UserPlus, ShieldCheck, Eye, EyeOff, CheckCircle2, XCircle, AlertCircle, Loader2 } from 'lucide-react';
 
@@ -29,6 +30,7 @@ export default function Register() {
   const [submitting, setSubmitting] = useState(false);
 
   const { register } = useContext(AuthContext);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   // Password strength calculations
@@ -39,10 +41,10 @@ export default function Register() {
   const strengthScore = [hasMinLength, hasUpper, hasLower, hasNumber].filter(Boolean).length;
 
   const getStrengthLabel = () => {
-    if (!password) return { label: 'None', color: 'bg-slate-200', text: 'text-slate-400', width: '0%' };
-    if (strengthScore <= 2) return { label: 'Weak', color: 'bg-red-500', text: 'text-red-600', width: '33%' };
-    if (strengthScore === 3) return { label: 'Moderate', color: 'bg-amber-500', text: 'text-amber-600', width: '66%' };
-    return { label: 'Strong', color: 'bg-emerald-500', text: 'text-emerald-600', width: '100%' };
+    if (!password) return { label: t('auth.none'), color: 'bg-slate-200', text: 'text-slate-400', width: '0%' };
+    if (strengthScore <= 2) return { label: t('auth.weak'), color: 'bg-red-500', text: 'text-red-600', width: '33%' };
+    if (strengthScore === 3) return { label: t('auth.moderate'), color: 'bg-amber-500', text: 'text-amber-600', width: '66%' };
+    return { label: t('auth.strong'), color: 'bg-emerald-500', text: 'text-emerald-600', width: '100%' };
   };
 
   const strength = getStrengthLabel();
@@ -161,9 +163,9 @@ export default function Register() {
           <div className="inline-flex p-3 bg-blue-100 rounded-full text-blue-700 mb-2">
             <UserPlus className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-800">Create Citizen / Volunteer Account</h1>
+          <h1 className="text-2xl font-bold text-slate-800">{t('auth.registerTitle')}</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Register to record verification documents, track checklists, or provide volunteer assistance
+            {t('auth.registerDescription')}
           </p>
         </div>
 
@@ -178,7 +180,7 @@ export default function Register() {
           {/* Role Selection */}
           <div className="form-group">
             <label className="form-label">
-              Select Account Type <span className="req">*</span>
+              {t('auth.accountType')} <span className="req">*</span>
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
@@ -190,7 +192,7 @@ export default function Register() {
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                Citizen (Applicant)
+                {t('auth.citizenApplicant')}
               </button>
               <button
                 type="button"
@@ -201,17 +203,17 @@ export default function Register() {
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                Community Volunteer
+                {t('auth.communityVolunteer')}
               </button>
             </div>
-            <p className="form-hint">Admin roles are reserved for system officials and cannot be self-registered.</p>
+            <p className="form-hint">{t('auth.adminReserved')}</p>
           </div>
 
           {/* Full Name & Username */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="form-group">
               <label className="form-label">
-                Full Name <span className="req">*</span>
+                {t('auth.fullName')} <span className="req">*</span>
               </label>
               <input
                 type="text"
@@ -226,7 +228,7 @@ export default function Register() {
 
             <div className="form-group">
               <label className="form-label">
-                Username <span className="req">*</span>
+                {t('auth.username')} <span className="req">*</span>
               </label>
               <input
                 type="text"
@@ -244,7 +246,7 @@ export default function Register() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="form-group">
               <label className="form-label">
-                Email Address <span className="req">*</span>
+              {t('auth.email')} <span className="req">*</span>
               </label>
               <input
                 type="email"
@@ -259,7 +261,7 @@ export default function Register() {
 
             <div className="form-group">
               <label className="form-label">
-                Mobile Number (10 digits) <span className="req">*</span>
+              {t('auth.mobile')} <span className="req">*</span>
               </label>
               <input
                 type="tel"
@@ -278,7 +280,7 @@ export default function Register() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="form-group">
               <label className="form-label">
-                Password <span className="req">*</span>
+                {t('auth.password')} <span className="req">*</span>
               </label>
               <div className="relative">
                 <input
@@ -304,7 +306,7 @@ export default function Register() {
               {password && (
                 <div className="mt-2">
                   <div className="flex justify-between items-center text-[10px] font-semibold">
-                    <span className="text-slate-500">Strength:</span>
+                    <span className="text-slate-500">{t('auth.strength')}:</span>
                     <span className={strength.text}>{strength.label}</span>
                   </div>
                   <div className="pwd-meter-track">
@@ -322,7 +324,7 @@ export default function Register() {
 
             <div className="form-group">
               <label className="form-label">
-                Confirm Password <span className="req">*</span>
+                {t('auth.confirmPassword')} <span className="req">*</span>
               </label>
               <div className="relative">
                 <input
@@ -406,10 +408,10 @@ export default function Register() {
           >
             {submitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" /> Creating Account...
+                <Loader2 className="w-4 h-4 animate-spin" /> {t('auth.registering')}
               </>
             ) : (
-              'Register Account'
+              t('auth.createAccount')
             )}
           </button>
         </form>
@@ -417,7 +419,7 @@ export default function Register() {
         <p className="text-center text-xs text-slate-500 mt-5">
           Already registered?{' '}
           <Link to="/login" className="text-blue-600 font-semibold hover:underline">
-            Login here
+            {t('nav.login')}
           </Link>
         </p>
       </div>

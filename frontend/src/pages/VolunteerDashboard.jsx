@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import {
@@ -22,6 +23,7 @@ import {
 
 export default function VolunteerDashboard() {
   const { user } = useContext(AuthContext);
+  const { t } = useTranslation();
 
   // 4 Main Sections (Priority 3)
   const [activeTab, setActiveTab] = useState('assigned'); // 'assigned' | 'history' | 'notifications' | 'profile'
@@ -196,10 +198,10 @@ export default function VolunteerDashboard() {
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
-            Volunteer Review Portal
+            {t('dashboard.volunteer')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Review assigned citizen documents from your geographical service region.
+            {t('documents.subtitle')}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -219,7 +221,7 @@ export default function VolunteerDashboard() {
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
-          <FileText className="w-4 h-4" /> Assigned Documents ({assignedDocs.length})
+          <FileText className="w-4 h-4" /> {t('dashboard.assigned')} ({assignedDocs.length})
         </button>
 
         <button
@@ -244,7 +246,7 @@ export default function VolunteerDashboard() {
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
-          <Bell className="w-4 h-4" /> Notifications
+          <Bell className="w-4 h-4" /> {t('nav.notifications')}
         </button>
 
         <button
@@ -255,7 +257,7 @@ export default function VolunteerDashboard() {
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
-          <User className="w-4 h-4" /> My Profile
+          <User className="w-4 h-4" /> {t('nav.profile')}
         </button>
       </div>
 

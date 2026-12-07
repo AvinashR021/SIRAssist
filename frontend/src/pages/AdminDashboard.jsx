@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import API from '../services/api';
 import {
   Chart as ChartJS,
@@ -41,6 +42,7 @@ ChartJS.register(
 );
 
 export default function AdminDashboard() {
+  const { t } = useTranslation();
   // 5 Main Tabs (Priority 5)
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'assignments' | 'citizens' | 'volunteers' | 'reports'
 
@@ -201,9 +203,9 @@ export default function AdminDashboard() {
       {/* Header Banner */}
       <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-xs uppercase font-bold text-purple-400 tracking-wider">Administrator Console</span>
+          <span className="text-xs uppercase font-bold text-purple-400 tracking-wider">{t('dashboard.admin')}</span>
           <h1 className="text-2xl font-bold flex items-center gap-2 mt-0.5">
-            <Shield className="w-6 h-6 text-purple-400" /> Admin Dashboard
+            <Shield className="w-6 h-6 text-purple-400" /> {t('nav.admin')}
           </h1>
           <p className="text-xs text-slate-400 mt-1">
             Regional volunteer management, document review assignments, and system records.
@@ -213,7 +215,7 @@ export default function AdminDashboard() {
           to="/explorer"
           className="btn btn-sm bg-purple-600 hover:bg-purple-700 text-white border-none font-semibold px-4 py-2 rounded-xl text-xs"
         >
-          Database Explorer
+          {t('search.title')}
         </Link>
       </div>
 
@@ -282,15 +284,15 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
               <span className="text-xl font-black text-blue-600 block">{citizens.length}</span>
-              <span className="text-[11px] text-slate-500 font-semibold">Citizens</span>
+          <span className="text-[11px] text-slate-500 font-semibold">{t('auth.citizen')}</span>
             </div>
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
               <span className="text-xl font-black text-indigo-600 block">{volunteers.length}</span>
-              <span className="text-[11px] text-slate-500 font-semibold">Volunteers</span>
+          <span className="text-[11px] text-slate-500 font-semibold">{t('auth.volunteer')}</span>
             </div>
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
               <span className="text-xl font-black text-slate-800 block">{adminDocs.length}</span>
-              <span className="text-[11px] text-slate-500 font-semibold">Total Documents</span>
+          <span className="text-[11px] text-slate-500 font-semibold">{t('documents.title')}</span>
             </div>
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
               <span className="text-xl font-black text-amber-600 block">
@@ -302,13 +304,13 @@ export default function AdminDashboard() {
               <span className="text-xl font-black text-rose-600 block">
                 {adminDocs.filter(d => d.file_review_status === 'Correction Required').length}
               </span>
-              <span className="text-[11px] text-slate-500 font-semibold">Corrections</span>
+          <span className="text-[11px] text-slate-500 font-semibold">{t('dashboard.corrections')}</span>
             </div>
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
               <span className="text-xl font-black text-emerald-600 block">
                 {adminDocs.filter(d => d.file_review_status === 'Reviewed – No Issues Found').length}
               </span>
-              <span className="text-[11px] text-slate-500 font-semibold">Approved</span>
+          <span className="text-[11px] text-slate-500 font-semibold">{t('dashboard.approved')}</span>
             </div>
           </div>
 

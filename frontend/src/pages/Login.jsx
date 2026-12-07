@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
 import { LogIn, ShieldCheck, Key, UserCheck, Shield, Eye, EyeOff, AlertCircle, XCircle, Loader2 } from 'lucide-react';
 
@@ -12,6 +13,7 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
 
   const { login } = useContext(AuthContext);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const validateForm = () => {
@@ -66,7 +68,7 @@ export default function Login() {
       else if (user.role === 'VOLUNTEER') navigate('/volunteer-dashboard');
       else navigate('/citizen-dashboard');
     } catch (err) {
-      setError('Quick login failed. Please ensure the database is initialized.');
+        setError(t('auth.quickLoginError'));
     } finally {
       setSubmitting(false);
     }
@@ -79,8 +81,8 @@ export default function Login() {
           <div className="inline-flex p-3 bg-blue-100 rounded-full text-blue-700 mb-2">
             <ShieldCheck className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-800">Login to SIRAssist</h1>
-          <p className="text-xs text-slate-500 mt-1">Electoral Roll Revision Citizen Assistance Portal</p>
+          <h1 className="text-2xl font-bold text-slate-800">{t('auth.loginTitle')}</h1>
+          <p className="text-xs text-slate-500 mt-1">{t('auth.portal')}</p>
         </div>
 
         {error && (
@@ -93,7 +95,7 @@ export default function Login() {
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div className="form-group">
             <label className="form-label">
-              Email Address or Username <span className="req">*</span>
+              {t('auth.identity')} <span className="req">*</span>
             </label>
             <input
               type="text"
@@ -102,7 +104,7 @@ export default function Login() {
                 setEmail(e.target.value);
                 if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: '' });
               }}
-              placeholder="user@example.com or username"
+              placeholder={t('auth.identityPlaceholder')}
               className={`form-input ${fieldErrors.email ? 'is-invalid' : ''}`}
               required
             />
@@ -116,7 +118,7 @@ export default function Login() {
 
           <div className="form-group">
             <label className="form-label">
-              Password <span className="req">*</span>
+              {t('auth.password')} <span className="req">*</span>
             </label>
             <div className="relative">
               <input
@@ -158,7 +160,7 @@ export default function Login() {
               </>
             ) : (
               <>
-                <LogIn className="w-4 h-4" /> Login
+                <LogIn className="w-4 h-4" /> {t('nav.login')}
               </>
             )}
           </button>
@@ -167,7 +169,7 @@ export default function Login() {
         {/* Demo Fast Login Shortcuts */}
         <div className="mt-6 pt-4 border-t border-slate-200">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2 text-center">
-            Demo Credentials (Quick Login)
+            {t('auth.demo')}
           </span>
           <div className="grid grid-cols-3 gap-2">
             <button
@@ -176,7 +178,7 @@ export default function Login() {
               className="btn btn-outline btn-sm text-[11px] py-1.5 flex flex-col items-center gap-0.5"
             >
               <UserCheck className="w-3.5 h-3.5 text-blue-600" />
-              <span>Citizen</span>
+              <span>{t('auth.citizen')}</span>
             </button>
             <button
               type="button"
@@ -184,7 +186,7 @@ export default function Login() {
               className="btn btn-outline btn-sm text-[11px] py-1.5 flex flex-col items-center gap-0.5"
             >
               <Key className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Volunteer</span>
+              <span>{t('auth.volunteer')}</span>
             </button>
             <button
               type="button"
@@ -192,15 +194,15 @@ export default function Login() {
               className="btn btn-outline btn-sm text-[11px] py-1.5 flex flex-col items-center gap-0.5"
             >
               <Shield className="w-3.5 h-3.5 text-purple-600" />
-              <span>Admin</span>
+              <span>{t('auth.admin')}</span>
             </button>
           </div>
         </div>
 
         <p className="text-center text-xs text-slate-500 mt-4">
-          Don't have an account?{' '}
+          {t('auth.noAccount')}{' '}
           <Link to="/register" className="text-blue-600 font-semibold hover:underline">
-            Register here
+            {t('auth.registerHere')}
           </Link>
         </p>
       </div>

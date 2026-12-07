@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
+import AIAssistant from '../components/AIAssistant';
 import API from '../services/api';
 import {
   FileText,
@@ -23,6 +25,7 @@ import {
 
 export default function CitizenDashboard() {
   const { user } = useContext(AuthContext);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [documents, setDocuments] = useState([]);
@@ -234,11 +237,12 @@ export default function CitizenDashboard() {
 
   return (
     <div className="space-y-6 pb-12 max-w-6xl mx-auto">
+      <AIAssistant />
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
-            Welcome, {user?.name || user?.username || 'Citizen'}
+            {t('dashboard.welcome')}, {user?.name || user?.username || t('auth.citizen')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
             Upload and track your documents for electoral roll revision.
@@ -252,7 +256,7 @@ export default function CitizenDashboard() {
           }}
           className="btn btn-primary bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 text-sm transition"
         >
-          <Upload className="w-4 h-4" /> Upload Document
+          <Upload className="w-4 h-4" /> {t('documents.upload')}
         </button>
       </div>
 
@@ -299,7 +303,7 @@ export default function CitizenDashboard() {
           </div>
           <div>
             <span className="text-2xl font-black text-slate-800">{totalDocsCount}</span>
-            <span className="text-xs text-slate-500 block font-medium">My Documents</span>
+            <span className="text-xs text-slate-500 block font-medium">{t('documents.title')}</span>
           </div>
         </div>
 
@@ -309,7 +313,7 @@ export default function CitizenDashboard() {
           </div>
           <div>
             <span className="text-2xl font-black text-amber-600">{pendingCount}</span>
-            <span className="text-xs text-slate-500 block font-medium">Pending Reviews</span>
+            <span className="text-xs text-slate-500 block font-medium">{t('dashboard.pending')}</span>
           </div>
         </div>
 
@@ -319,7 +323,7 @@ export default function CitizenDashboard() {
           </div>
           <div>
             <span className="text-2xl font-black text-rose-600">{correctionsCount}</span>
-            <span className="text-xs text-slate-500 block font-medium">Corrections Needed</span>
+            <span className="text-xs text-slate-500 block font-medium">{t('dashboard.corrections')}</span>
           </div>
         </div>
       </div>
@@ -329,7 +333,7 @@ export default function CitizenDashboard() {
         <div className="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
           <div>
             <h2 className="font-bold text-slate-800 text-base flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-blue-600" /> My Uploaded Documents
+              <FileCheck2 className="w-5 h-5 text-blue-600" /> {t('documents.title')}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Review volunteer feedback, download uploaded files, or resubmit updated versions.
@@ -362,7 +366,7 @@ export default function CitizenDashboard() {
                 <tr>
                   <td colSpan="5" className="text-center py-12 text-slate-400">
                     <FileText className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                    <p className="font-semibold text-slate-700 text-sm">No documents uploaded yet.</p>
+                    <p className="font-semibold text-slate-700 text-sm">{t('documents.empty')}</p>
                     <p className="text-xs text-slate-500 mt-1 mb-4">
                       Upload proof of address, identity, or age to initiate verification.
                     </p>
@@ -370,7 +374,7 @@ export default function CitizenDashboard() {
                       onClick={() => setShowUploadModal(true)}
                       className="btn btn-sm btn-primary bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg"
                     >
-                      <Upload className="w-3.5 h-3.5 mr-1" /> Upload Document
+                      <Upload className="w-3.5 h-3.5 mr-1" /> {t('documents.upload')}
                     </button>
                   </td>
                 </tr>
@@ -426,7 +430,7 @@ export default function CitizenDashboard() {
             <div className="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
               <div>
                 <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-                  <Upload className="w-5 h-5 text-blue-600" /> Upload Document
+                  <Upload className="w-5 h-5 text-blue-600" /> {t('documents.upload')}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">Submit supporting proof for regional volunteer review</p>
               </div>

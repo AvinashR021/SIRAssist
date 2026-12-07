@@ -1,8 +1,10 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react';
 import rvceLogo from '../assets/rvce-logo.png';
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,12 +17,12 @@ export default function Footer() {
               <ShieldCheck className="w-5 h-5 text-blue-400" /> SIRAssist
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Academic DBMS Project – Citizen Assistance and Verification Management System for Electoral Roll Revision.
+              {t('home.description')}
             </p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2">Project Features</h4>
+            <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2">{t('footer.features')}</h4>
             <ul className="space-y-1 text-slate-400">
               <li>• Verification Readiness Checklist</li>
               <li>• Volunteer Manual Document Review Queue</li>
@@ -30,9 +32,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2">Academic Context</h4>
+            <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2">{t('footer.context')}</h4>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Designed as an educational decision-support demonstration. Not an official Election Commission or government portal.
+              {t('footer.disclaimer')}
             </p>
           </div>
         </div>
@@ -42,7 +44,7 @@ export default function Footer() {
             <span className="font-semibold text-slate-400">SIRAssist | Academic Project</span> • Built with React.js, Express, and MySQL 8.0.
           </div>
           <div>
-            Sample / demonstration data only. Official submissions require authorized portals.
+            {t('footer.sample')}
           </div>
         </div>
       </div>

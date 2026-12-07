@@ -1,5 +1,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import i18n, { supportedLanguages } from '../i18n';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import rvceLogo from '../assets/rvce-logo.png';
@@ -14,11 +16,13 @@ import {
   AlertCircle,
   ExternalLink,
   Shield,
-  Clock
+  Clock,
+  Languages
 } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useContext(AuthContext);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
   const [showNotifDrawer, setShowNotifDrawer] = useState(false);
@@ -78,41 +82,41 @@ export default function Navbar() {
               <ShieldCheck className="w-6 h-6 text-blue-600 hidden md:block" />
               <div>
                 <span className="block leading-tight text-lg sm:text-xl font-bold tracking-tight">SIRAssist</span>
-                <span className="block text-[9px] text-slate-500 font-normal tracking-wide">CITIZEN ASSISTANCE PLATFORM</span>
+                <span className="block text-[9px] text-slate-500 font-normal tracking-wide">{t('brand.tagline')}</span>
               </div>
             </div>
           </Link>
 
           {/* Clean Main Navigation Items (Priority 4 & 6) */}
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
-            <Link to="/" className="hover:text-blue-600">Home</Link>
+            <Link to="/" className="hover:text-blue-600">{t('nav.home')}</Link>
             <Link to="/explorer" className="hover:text-blue-600 flex items-center gap-1.5 text-indigo-600 font-semibold">
-              <Search className="w-4 h-4" /> Search Records
+              <Search className="w-4 h-4" /> {t('nav.search')}
             </Link>
 
             {user && user.role === 'CITIZEN' && (
               <>
                 <Link to="/citizen-dashboard" className="hover:text-blue-600 font-semibold text-slate-700">
-                  Dashboard
+                  {t('nav.dashboard')}
                 </Link>
                 <Link to="/documents" className="hover:text-blue-600 flex items-center gap-1">
-                  <FileText className="w-4 h-4" /> My Documents
+                  <FileText className="w-4 h-4" /> {t('nav.documents')}
                 </Link>
                 <Link to="/profile" className="hover:text-blue-600">
-                  My Profile
+                  {t('nav.profile')}
                 </Link>
               </>
             )}
 
             {user && user.role === 'VOLUNTEER' && (
               <Link to="/volunteer-dashboard" className="hover:text-indigo-600 flex items-center gap-1.5 font-bold text-indigo-700">
-                <FileText className="w-4 h-4" /> Assigned Documents
+                <FileText className="w-4 h-4" /> {t('nav.assigned')}
               </Link>
             )}
 
             {user && user.role === 'ADMIN' && (
               <Link to="/admin-dashboard" className="hover:text-purple-700 text-purple-700 font-bold flex items-center gap-1">
-                <Shield className="w-4 h-4" /> Admin Dashboard
+                <Shield className="w-4 h-4" /> {t('nav.admin')}
               </Link>
             )}
           </nav>
@@ -124,7 +128,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setShowNotifDrawer(!showNotifDrawer)}
                   className="p-2 text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-full relative"
-                  title="Notifications"
+                  title={t('nav.notifications')}
                 >
                   <Bell className="w-5 h-5" />
                   {unreadCount > 0 && (
@@ -139,16 +143,16 @@ export default function Navbar() {
                   <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl py-2 z-50">
                     <div className="px-4 py-2.5 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
                       <span className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <Bell className="w-3.5 h-3.5 text-blue-600" /> Notifications
+                        <Bell className="w-3.5 h-3.5 text-blue-600" /> {t('nav.notifications')}
                       </span>
                       <span className="text-xs text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded-full">
-                        {unreadCount} unread
+                        {t('nav.unread', { count: unreadCount })}
                       </span>
                     </div>
 
                     <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                       {notifications.length === 0 ? (
-                        <p className="p-5 text-xs text-slate-400 text-center">No notifications in your inbox.</p>
+                        <p className="p-5 text-xs text-slate-400 text-center">{t('nav.none')}</p>
                       ) : (
                         notifications.map(n => {
                           const isUnread = !n.read_status;
@@ -162,7 +166,7 @@ export default function Navbar() {
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <span className={`font-semibold block ${isUnread ? 'text-blue-900' : 'text-slate-800'}`}>
-                                  {n.title || 'Review Update'}
+                                  {n.title || t('nav.reviewUpdate')}
                                 </span>
                                 {isUnread && (
                                   <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1"></span>
@@ -175,7 +179,7 @@ export default function Navbar() {
                                 <span>{new Date(n.created_at).toLocaleString()}</span>
                                 {n.document_id && (
                                   <span className="text-blue-600 font-semibold flex items-center gap-0.5 hover:underline">
-                                    View Document <ExternalLink className="w-2.5 h-2.5" />
+                                    {t('nav.viewDocument')} <ExternalLink className="w-2.5 h-2.5" />
                                   </span>
                                 )}
                               </div>
@@ -189,6 +193,24 @@ export default function Navbar() {
               </div>
             )}
 
+            <div className="flex items-center gap-1.5">
+              <Languages className="w-4 h-4 text-slate-500" aria-hidden="true" />
+              <label className="sr-only" htmlFor="language-selector">{t('language.select')}</label>
+              <select
+                id="language-selector"
+                value={i18n.language}
+                onChange={(event) => {
+                  const language = event.target.value;
+                  i18n.changeLanguage(language);
+                  localStorage.setItem('sirassist_language', language);
+                }}
+                className="text-xs border border-slate-200 rounded-lg bg-white px-1.5 py-1 text-slate-700 focus:ring-2 focus:ring-blue-500"
+                aria-label={t('language.label')}
+              >
+                {supportedLanguages.map((language) => <option key={language.code} value={language.code}>{language.nativeName}</option>)}
+              </select>
+            </div>
+
             {user ? (
               <div className="flex items-center gap-2.5">
                 <span className="text-xs bg-slate-100 px-2.5 py-1 rounded-full text-slate-700 font-semibold border border-slate-200">
@@ -198,13 +220,13 @@ export default function Navbar() {
                   onClick={() => { logout(); navigate('/login'); }}
                   className="btn btn-outline btn-sm text-red-600 border-red-200 hover:bg-red-50 text-xs py-1 px-2.5 rounded-lg"
                 >
-                  <LogOut className="w-3.5 h-3.5 mr-1" /> Logout
+                  <LogOut className="w-3.5 h-3.5 mr-1" /> {t('nav.logout')}
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <Link to="/login" className="btn btn-outline btn-sm text-xs px-3 py-1.5 rounded-lg">Login</Link>
-                <Link to="/register" className="btn btn-primary btn-sm text-xs px-3 py-1.5 rounded-lg">Register</Link>
+                <Link to="/login" className="btn btn-outline btn-sm text-xs px-3 py-1.5 rounded-lg">{t('nav.login')}</Link>
+                <Link to="/register" className="btn btn-primary btn-sm text-xs px-3 py-1.5 rounded-lg">{t('nav.register')}</Link>
               </div>
             )}
           </div>

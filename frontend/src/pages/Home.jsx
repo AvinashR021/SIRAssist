@@ -1,28 +1,30 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ShieldCheck, CheckSquare, Users, Database, FileText, ArrowRight } from 'lucide-react';
 
 export default function Home() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-12 pb-8">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
         <div className="max-w-3xl space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 px-3 py-1 rounded-full text-blue-200 text-xs font-medium">
-            <ShieldCheck className="w-4 h-4 text-blue-400" /> Academic DBMS Project Demonstration
+            <ShieldCheck className="w-4 h-4 text-blue-400" /> {t('home.badge')}
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            SIRAssist – Citizen Assistance & Verification Management System
+            {t('home.title')}
           </h1>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            A citizen-centric readiness checklist, document organization, volunteer support, and request tracking platform designed for electoral roll revision workflows.
+            {t('home.description')}
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/register" className="btn btn-primary bg-blue-500 hover:bg-blue-600 border-none px-6 py-3 text-base">
-              Get Started <ArrowRight className="w-4 h-4" />
+              {t('home.getStarted')} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/explorer" className="btn btn-outline border-slate-600 text-white hover:bg-white/10 px-6 py-3 text-base">
-              <Database className="w-4 h-4 text-indigo-400" /> Explore Database Explorer
+              <Database className="w-4 h-4 text-indigo-400" /> {t('home.explore')}
             </Link>
           </div>
         </div>
@@ -31,32 +33,32 @@ export default function Home() {
       {/* Key Problems Solved */}
       <section className="space-y-6">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-slate-800">What Questions Does SIRAssist Answer?</h2>
-          <p className="text-slate-500 text-sm mt-1">Helping citizens navigate document readiness before submission.</p>
+          <h2 className="text-2xl font-bold text-slate-800">{t('home.questions')}</h2>
+          <p className="text-slate-500 text-sm mt-1">{t('home.questionsSub')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="card hover:border-blue-300 transition">
             <CheckSquare className="w-8 h-8 text-blue-600 mb-3" />
-            <h3 className="font-bold text-base text-slate-800 mb-1">"What do I need to prepare?"</h3>
+            <h3 className="font-bold text-base text-slate-800 mb-1">{t('home.prepare')}</h3>
             <p className="text-xs text-slate-600">
-              Interactive document checklist mapped to request types (e.g., Record Verification, Correction Assistance).
+              {t('home.prepareText')}
             </p>
           </div>
 
           <div className="card hover:border-blue-300 transition">
             <FileText className="w-8 h-8 text-indigo-600 mb-3" />
-            <h3 className="font-bold text-base text-slate-800 mb-1">"What is the current status?"</h3>
+            <h3 className="font-bold text-base text-slate-800 mb-1">{t('home.status')}</h3>
             <p className="text-xs text-slate-600">
-              Complete status workflow tracking with immutable database audit logs and timeline views.
+              {t('home.statusText')}
             </p>
           </div>
 
           <div className="card hover:border-blue-300 transition">
             <Users className="w-8 h-8 text-purple-600 mb-3" />
-            <h3 className="font-bold text-base text-slate-800 mb-1">"Where can I get assistance?"</h3>
+            <h3 className="font-bold text-base text-slate-800 mb-1">{t('home.assistance')}</h3>
             <p className="text-xs text-slate-600">
-              Spatial and skill-based volunteer matching to help elderly or digitally less-experienced citizens.
+              {t('home.assistanceText')}
             </p>
           </div>
         </div>
@@ -65,7 +67,7 @@ export default function Home() {
       {/* DBMS Architectural Highlights */}
       <section className="bg-slate-100 border border-slate-200 rounded-xl p-8 space-y-6">
         <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-          <Database className="w-6 h-6 text-blue-600" /> Database Management System (DBMS) Architecture
+          <Database className="w-6 h-6 text-blue-600" /> {t('home.architecture')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
           <div className="bg-white p-4 rounded-lg border border-slate-200">
