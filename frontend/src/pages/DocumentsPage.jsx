@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import API from '../services/api';
+import TranslatedFeedback from '../components/TranslatedFeedback';
 import {
   FileText,
   Upload,
@@ -546,9 +547,7 @@ export default function DocumentsPage() {
                         Issue: {selectedDoc.issue_category}
                       </span>
                     )}
-                    <p className="text-slate-700 italic bg-white p-2 rounded-lg border border-rose-100 text-[11px]">
-                      "{selectedDoc.feedback_message || 'Please upload a clearer copy.'}"
-                    </p>
+                    <TranslatedFeedback message={selectedDoc.feedback_message || 'Please upload a clearer copy.'} />
 
                     {/* Resubmission Form */}
                     <div className="pt-2 border-t border-rose-200/60 mt-3">
